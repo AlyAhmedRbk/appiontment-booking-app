@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors - Modern OKLCH Palette */
+  --color-background: oklch(0.08 0.01 240);
+  --color-foreground: oklch(0.98 0.01 240);
+  
+  --color-primary: oklch(0.65 0.25 260);
+  --color-primary-foreground: oklch(1 0 0);
+  
+  --color-secondary: oklch(0.2 0.03 240);
+  --color-secondary-foreground: oklch(0.9 0.01 240);
+  
+  --color-accent: oklch(0.7 0.2 300);
+  --color-accent-foreground: oklch(1 0 0);
+  
+  --color-muted: oklch(0.2 0.01 240);
+  --color-muted-foreground: oklch(0.6 0.01 240);
+  
+  --color-border: oklch(0.18 0.01 240);
+  --color-input: oklch(0.15 0.01 240);
+  
+  --color-ring: oklch(0.65 0.25 260 / 0.5);
+
+  /* Radius */
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-3xl: 2.5rem;
+
+  /* Shadows */
+  --shadow-premium: 0 20px 50px -12px rgb(0 0 0 / 0.5), 0 0 0 1px oklch(1 0 0 / 0.05);
+  --shadow-glow: 0 0 20px oklch(0.65 0.25 260 / 0.2);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-white;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-zinc-900/40 backdrop-blur-xl border border-white/10;
+  }
+  
+  .glass-darker {
+    @apply bg-black/60 backdrop-blur-2xl border border-white/5;
+  }
+
+  .premium-gradient {
+    @apply bg-gradient-to-br from-blue-500 via-indigo-600 to-violet-700;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-white/80 to-white/60;
+  }
+}
+
+/* Custom scrollbar for a premium look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-zinc-800 rounded-full hover:bg-zinc-700 transition-colors;
+}
